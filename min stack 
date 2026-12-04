@@ -1,0 +1,43 @@
+#include <stdlib.h>
+
+typedef struct {
+    int *data;
+    int *mins;
+    int top;
+} MinStack;
+
+MinStack* minStackCreate() {
+    MinStack* obj = malloc(sizeof(MinStack));
+    obj->data = malloc(30000 * sizeof(int));
+    obj->mins = malloc(30000 * sizeof(int));
+    obj->top = -1;
+    return obj;
+}
+
+void minStackPush(MinStack* obj, int value) {
+    obj->top++;
+    obj->data[obj->top] = value;
+
+    if (obj->top == 0 || value < obj->mins[obj->top - 1])
+        obj->mins[obj->top] = value;
+    else
+        obj->mins[obj->top] = obj->mins[obj->top - 1];
+}
+
+void minStackPop(MinStack* obj) {
+    obj->top--;
+}
+
+int minStackTop(MinStack* obj) {
+    return obj->data[obj->top];
+}
+
+int minStackGetMin(MinStack* obj) {
+    return obj->mins[obj->top];
+}
+
+void minStackFree(MinStack* obj) {
+    free(obj->data);
+    free(obj->mins);
+    free(obj);
+}
